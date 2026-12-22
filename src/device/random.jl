@@ -25,13 +25,13 @@ import RandomNumbers
 end
 
 # shared memory with the actual seed, per warp, loaded lazily or overridden by calling `seed!`
-@inline function global_random_keys()
+@device_function @inline function global_random_keys()
     ptr = emit_global_random_values(Val{:keys}())
     return ROCDeviceArray{UInt32,1,AS.Local}((32,), ptr)
 end
 
 # shared memory with per-warp counters, incremented when generating numbers
-@inline function global_random_counters()
+@device_function @inline function global_random_counters()
     ptr = emit_global_random_values(Val{:counters}())
     return ROCDeviceArray{UInt32,1,AS.Local}((32,), ptr)
 end
